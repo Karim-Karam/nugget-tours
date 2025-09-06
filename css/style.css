@@ -1,0 +1,377 @@
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #f3f4f6;
+    --text-color: #111827;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --danger-color: #ef4444;
+    --success-color: #22c55e;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --border-radius: 0.5rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body, #app {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* === General & Reusable Components === */
+.btn {
+    display: inline-block;
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: center;
+    text-decoration: none;
+}
+.btn:hover {
+    background-color: var(--primary-hover);
+}
+.btn:disabled {
+    background-color: #a5b4fc;
+    cursor: not-allowed;
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+    background-color: #e5e7eb;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: none;
+}
+
+/* === Login Page Styles === */
+#login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+}
+.login-card {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 400px;
+    margin: 1rem;
+}
+.login-card h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+.login-card p {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+#login-form .btn {
+    width: 100%;
+}
+
+/* === Dashboard Layout Styles === */
+#dashboard-page {
+    display: flex;
+    height: 100%;
+}
+.sidebar {
+    width: 250px;
+    background-color: var(--white);
+    padding: 1.5rem;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+.sidebar h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+.sidebar nav a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+.sidebar nav a.active, .sidebar nav a:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+.dashboard-container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+#page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+#logout-btn {
+    width: auto;
+    background-color: transparent;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+}
+#logout-btn:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+main {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+/* === Posts View Styles (Table, Toolbar, Pagination) === */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+}
+#search-input {
+    width: 100%;
+    padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+}
+.search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+#add-post-btn {
+    width: auto;
+}
+.table-container {
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+th, td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+th {
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+.sortable:hover {
+    color: var(--text-color);
+}
+.sort-icon {
+    margin-left: 0.25rem;
+    opacity: 0.5;
+}
+.sortable.active .sort-icon {
+    opacity: 1;
+    color: var(--primary-color);
+}
+td:last-child {
+    white-space: nowrap;
+}
+.edit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+.edit-btn:hover {
+    text-decoration: underline;
+}
+.message-container {
+    padding: 4rem 1rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+.message-container h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.page-size-selector select {
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
+}
+.pagination-info, .pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.pagination-buttons button {
+    width: auto;
+    padding: 0.5rem 1rem;
+}
+
+/* === Post Form View Styles === */
+.form-container {
+    max-width: 800px;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+}
+#post-body {
+    min-height: 150px;
+    resize: vertical;
+}
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+.form-actions .btn {
+    width: auto;
+}
+
+/* === Responsive Styles === */
+@media (max-width: 768px) {
+    #dashboard-page {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1rem;
+    }
+    .sidebar h2 {
+        margin-bottom: 0;
+    }
+    .sidebar nav {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .sidebar nav a {
+        margin-bottom: 0;
+        padding: 0.5rem;
+    }
+    main {
+        padding: 1rem;
+    }
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-container {
+        max-width: none;
+    }
+    .pagination-controls {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    .page-size-selector {
+        margin-bottom: 1rem;
+    }
+    .pagination-info {
+        justify-content: center;
+    }
+    .pagination-buttons {
+        justify-content: center;
+    }
+}
